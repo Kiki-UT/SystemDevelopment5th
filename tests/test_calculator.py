@@ -107,13 +107,49 @@ class TestAddition:
         # Assert
         assert result == pytest.approx(expected)
 
+    def test_add_invalid_first_input(self):
+        """Test adding with an invalid first input."""
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.add(calc.MAX_VALUE + 1, 2)
+
+    def test_add_invalid_second_input(self):
+        """Test adding with an invalid second input."""
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.add(2, calc.MAX_VALUE + 1)
+
 
 class TestSubtraction:
     """Tests for the subtract method."""
 
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 5
+        b = 3
+        expected = 2
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_subtract_invalid_first_input(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.subtract(calc.MAX_VALUE + 1, 2)
+
+    def test_subtract_invalid_second_input(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.subtract(2, calc.MAX_VALUE + 1)
 
 
 class TestMultiplication:
@@ -121,7 +157,17 @@ class TestMultiplication:
 
     def test_multiply_positive_numbers(self):
         """Test multiplying positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 5
+        b = 3
+        expected = 15
+
+        # Act
+        result = calc.multiply(a, b)
+
+        # Assert
+        assert result == expected
 
 
 class TestDivision:
@@ -129,7 +175,59 @@ class TestDivision:
 
     def test_divide_positive_numbers(self):
         """Test dividing positive numbers."""
-        # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 6
+        b = 3
+        expected = 2
 
+        # Act
+        result = calc.divide(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_divide_invalid_first_input(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.divide(calc.MAX_VALUE + 1, 2)
+
+    def test_divide_invalid_second_input(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc.divide(2, calc.MAX_VALUE + 1)
+
+
+class TestDivideByZero:
+    """Tests for the divide method."""
+
+    def test_divide_by_zero(self):
+        """Test dividing positive numbers."""
+        # Arrange
+        calc = Calculator()
+        a = 5
+        b = 0
+
+        # Act and Assert
+        with pytest.raises(ValueError,
+            match="Cannot divide by zero"):
+            calc.divide(a, b)
+
+
+class TestInvalidInput:
+
+    def test_input_above_max_value(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc._validate_input(1000001)
+
+    def test_input_below_min_value(self):
+        calc = Calculator()
+
+        with pytest.raises(InvalidInputException):
+            calc._validate_input(-1000001)
 
 
